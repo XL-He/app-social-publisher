@@ -107,7 +107,7 @@ def fileinfo(raw,kind):
     require(isinstance(raw,str) and re.match(r'^[a-zA-Z]:[\\/]',raw) and ':' not in raw[2:],'请选择本机文件或粘贴盘符开头的完整路径。')
     path=Path(raw).resolve()
     require(path.is_file() and path.suffix.lower() in FORMATS[kind],f'文件不存在或类型不符 · {path.name}')
-    require(not any(path.is_relative_to(x) for x in [PROFILE, CONFIG,SAU/'cookies',DATA/'home']),'不能使用浏览器或账号数据。')
+    require(not any(path.is_relative_to(x.resolve()) for x in [PROFILE, CONFIG,SAU/'cookies',DATA/'home']),'不能使用浏览器或账号数据。')
     st=path.stat()
     require(st.st_size>0,'文件为空')
     return dict(path=str(path),size=st.st_size,mtime=st.st_mtime_ns)
