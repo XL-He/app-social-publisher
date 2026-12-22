@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Syntax check Python files
+        run: |
+          python -m py_compile engine.py manager.py picker.py tests/test_unit.py tests/test_flow.py tests/ui.py tests/handoff.py tests/reconnect.py
+
+      - name: Syntax check JavaScript files
+        run: |
+          node --check web/main.js
+          node --check pair.mjs
+
+      - name: Run offline unit tests
+        run: |
+          python -B -X utf8 -m unittest tests/test_unit.py -v

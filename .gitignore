@@ -1,0 +1,31 @@
+# Third-party checkouts and runtime environments
+vendor/
+.venv/
+browsers/
+
+# Local private state, sessions, browser profiles, and scratch files
+data/
+work/
+
+# Python caches and build artifacts
+__pycache__/
+*.py[cod]
+$py.class
+.pytest_cache/
+
+# Secrets, logs, temporary files, and local databases
+.env
+.env.*
+*.log
+*.tmp
+*.sqlite*
+*.db
+*.db-*
+*.pem
+*.key
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

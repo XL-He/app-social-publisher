@@ -1,0 +1,41 @@
+<!doctype html><html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="session" content="__SESSION__"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>分发台 · 本地发布中心</title><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/style.css"><script defer src="/main.js"></script></head>
+<body>
+<aside><div class="brand"><img src="/mark.svg" width="40" alt="">分发台</div>
+<nav><button data-page="compose" class="on"><i data-icon="edit"></i>新建发布</button><button data-page="accounts"><i data-icon="users"></i>账号管理</button><button data-page="history"><i data-icon="history"></i>任务记录<span id="live"></span></button></nav>
+<div class="foot"><span class="light"></span><strong id="online">连接中</strong><small>本地运行 · 127.0.0.1</small></div></aside>
+<main><div class="layout">
+<header><div><h1 id="heading">新建发布</h1><p id="sub">选择一份素材，按需分发到不同平台。</p></div><div id="topactions"><button class="plain" id="restore">读取草稿</button><button id="save" class="white"><i data-icon="save"></i>保存到本机</button></div></header>
+<section id="compose" class="columns">
+<article><div class="tabs"><button data-kind="video" class="on"><i data-icon="video"></i>视频</button><button data-kind="note"><i data-icon="image"></i>图文笔记</button><button data-kind="article"><i data-icon="article"></i>文章</button></div>
+<div class="pad">
+<button id="pick" class="pick"><span class="folder"><i data-icon="up"></i></span><b id="fileLabel">选择本地视频</b><span id="hint">MP4、MOV、M4V、WebM、MKV</span></button>
+<div class="line"><button class="plain" id="manual">粘贴文件路径</button><button class="plain" id="cover"><i data-icon="image"></i>添加封面</button></div>
+<div id="paths" hidden><label for="path">完整路径 <small>多张图片每行一个路径</small></label><textarea id="path" rows="2"></textarea></div>
+<div class="line" id="coverRow" hidden><small id="coverText"></small><button id="delcover" class="plain">移除封面</button></div>
+<label for="title">作品标题<span id="count">0 / 240</span></label><input id="title" maxlength="240" placeholder="用一句话介绍你的作品">
+<div id="media"><label for="body">正文与简介</label><textarea id="body" rows="4" placeholder="添加作品简介或图文正文…"></textarea><label for="tags">话题标签</label><input id="tags" placeholder="用空格或逗号分隔，如 科技 摄影"></div>
+<div id="bili" hidden><label for="tid">B 站投稿分区编号（tid）</label><input id="tid" placeholder="根据本次作品填写分区数字编号" inputmode="numeric"></div>
+<p class="note" id="articleHelp" hidden>同步原文和引用的图片。请使用可信文件，并检查文内图片路径。草稿需到平台后台发布。</p>
+</div></article>
+<div><article class="pad right"><div class="line"><h2>选择平台</h2><button class="plain" data-goto="accounts">管理账号 <span>↗</span></button></div>
+<p id="accountTip"></p><div id="targets"></div>
+<div id="custom"></div>
+<div class="summary"><div class="line"><strong id="picked">已选 0 个目标</strong><button class="plain" id="clear">清空</button></div>
+<button class="primary wide" id="preview">预检并确认 <i data-icon="arrow"></i></button>
+<small id="safety">本步不上传，确认后才会提交。</small></div></article>
+<div class="local"><i data-icon="shield"></i><div>本机直连<small>手动操作不调用 Codex，素材直接发往所选平台。</small></div></div></div></section>
+<section id="accounts" hidden><article class="pad"><div class="line"><h2>视频与图文账号</h2><small>social-auto-upload</small></div>
+<p>为账号取一个本地别名，点击登录后在平台窗口完成验证。B 站使用单独的扫码终端。已有别名可直接检查。</p>
+<div id="socialAccounts"></div></article>
+<article class="pad"><div class="line"><h2>文章账号</h2><small id="paired"></small></div>
+<p>在专用浏览器中登录，保持窗口开启，然后检查对应账号。每个平台使用该浏览器当前登录的账号，检查结果保留一小时。</p>
+<div class="actions"><button class="white" id="openBrowser">打开专用浏览器</button><button class="plain" id="pair">重新配对扩展</button></div>
+<div id="articleAccounts"></div></article></section>
+<section id="history" hidden><div id="jobs"></div></section>
+</div></main>
+<dialog id="review"><div class="line"><h2>核对分发计划</h2><button class="plain" id="close" aria-label="关闭">✕</button></div><div id="details"></div>
+<div class="actions end"><button class="white" id="back">返回修改</button><button class="primary" id="send">确认提交</button></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

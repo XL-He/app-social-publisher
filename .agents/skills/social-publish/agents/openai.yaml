@@ -1,0 +1,4 @@
+interface:
+  display_name: "多平台发布"
+  short_description: "为本地视频、图文和文章挑选平台，生成分发计划并按授权提交"
+  default_prompt: "用 $social-publish 为这份作品推荐平台，准备一份发布计划。"
